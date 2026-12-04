@@ -9,7 +9,7 @@
 from spsdk_refeyn.utils.interfaces.protocol.protocol_base import ProtocolBase
 
 
-class SDPProtocolBase(ProtocolBase):
+class SDPProtocolBase(ProtocolBase):  # pylint: disable=abstract-method
     """SDP protocol base class."""
 
     expect_status = True

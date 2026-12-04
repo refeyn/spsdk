@@ -9,7 +9,7 @@
 from spsdk_refeyn.utils.interfaces.protocol.protocol_base import ProtocolBase
 
 
-class MbootProtocolBase(ProtocolBase):
+class MbootProtocolBase(ProtocolBase):  # pylint: disable=abstract-method
     """MBoot protocol base class."""
 
     allow_abort: bool = False

@@ -777,7 +777,7 @@ class Device:
         latest_rev: str,
         info: DeviceInfo,
         device_alias: Optional["Device"] = None,
-        revisions: Revisions = Revisions(),
+        revisions: Optional[Revisions] = None,
     ) -> None:
         """Constructor of SPSDK Device.
 
@@ -785,13 +785,13 @@ class Device:
         :param db: Database parent object
         :param latest_rev: latest revision name
         :param device_alias: Device alias, defaults to None
-        :param revisions: Device revisions, defaults to Revisions()
+        :param revisions: Device revisions, defaults to an empty list
         """
         self.name = name.lower()
         self.db = db
         self.latest_rev = latest_rev
         self.device_alias = device_alias
-        self.revisions = revisions
+        self.revisions = revisions if revisions is not None else Revisions()
         self.info = info
 
     def get_copy(self, new_name: Optional[str] = None) -> "Device":
