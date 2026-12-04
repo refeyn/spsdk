@@ -46,7 +46,8 @@ class SPSDKPlatformDirs(PlatformDirs):
         if sys.platform != "win32":
             return super().user_cache_dir
         path = os.path.join(self.user_data_dir, "Cache")
-        self._optionally_create_directory(path)
+        if self.ensure_exists:
+            os.makedirs(path, exist_ok=True)
         return path
 
 
